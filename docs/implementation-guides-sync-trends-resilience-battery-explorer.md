@@ -1,6 +1,6 @@
 # Implementation Tracker
 
-Use this file as the coordination point. Each task has its own guide file and should be checked off here when complete.
+This tracker records the completed steps below. The linked guides explain the original problems and criteria. Verify a reported issue against the current code and tests before treating an old fix as necessary. A checked box records past work and does not prove the current result.
 
 ## Steps
 

@@ -2,7 +2,7 @@
 
 ## Goal
 
-Blast the current UI into the `proposed-redesign-concept` direction over a couple of focused development sessions. This is a personal project, so optimize for velocity, visible transformation, and a working local app over slow migration ceremony.
+The proposed redesign brings the local app closer to `proposed-redesign-concept`. Check the requested scope and current implementation first. The sessions, file names and sequence below are suggestions. Keep the product decisions and behavior that the request depends on.
 
 The end state should feel much closer to a desktop Oura-style health OS:
 
@@ -13,7 +13,7 @@ The end state should feel much closer to a desktop Oura-style health OS:
 - Contextual right rail with sync, ring, timeline, and AI shortcuts.
 - Existing local Oura data and custom widgets integrated into the new experience instead of sitting in a separate old dashboard app.
 
-Use git checkpoints aggressively. No PR flow needed.
+Preserve concurrent edits and the user’s local data. Test with fixtures. Writes to the live database, real messages and provider calls require authorization for those operations.
 
 ## What We Keep
 
@@ -65,27 +65,15 @@ Secondary/sidebar details:
 
 ## Build Philosophy
 
-- Make the new shell first, even if some sections start shallow.
-- Prefer concept-level completeness over perfect data coverage.
-- Use real data wherever it exists.
-- For missing data, create honest placeholders that make the future data contract obvious.
-- Do not spend time preserving old visual hierarchy.
-- Do not split into PRs. Work in git checkpoints:
-  - checkpoint before shell replacement
-  - checkpoint after shell compiles
-  - checkpoint after Today works
-  - checkpoint after dedicated views are wired
-  - checkpoint after visual polish
+- The shell and Today view can expose shared layout and navigation issues early. Organize the rest by the dependencies you find.
+- Preserve the existing data and widget behavior. Clearly distinguish missing values, sample data and actual measurements.
+- Use the proposed visual hierarchy where it improves the requested views.
 
 ## Session 1: Replace The App Shell And Land Today
 
-### 1. Create A Redesign Branch
+### 1. Check the current state
 
-Create a working branch such as:
-
-`codex/oura-redesign-blast`
-
-Commit before major steps. The branch is the safety net.
+Identify existing views, adapters, local edits and tests before replacing anything. Follow the repository's branch and commit conventions within the requested scope.
 
 ### 2. Add The View Model Adapter
 
@@ -405,32 +393,14 @@ Make it distinctive, but avoid burning time on decorative complexity before all 
 
 ## Git Workflow
 
-No PRs. Use local commits as save points:
-
-1. `checkpoint: before redesign shell`
-2. `redesign: add health shell`
-3. `redesign: add today view`
-4. `redesign: move dashboards into shell`
-5. `redesign: add health section views`
-6. `redesign: polish analyst and context rail`
-7. `redesign: final visual pass`
-
-Run build before any commit that feels like a stable checkpoint.
+The original plan assumed local work without pull requests. Use commits only when requested or authorized by project convention. A release or publication requires its own authority.
 
 ## Verification
 
-Fast verification only:
-
-- `npm run build`
-- launch dev app
-- click every nav item
-- change dates
-- send one AI message
-- edit one dashboard widget
-- open settings
-- confirm disconnected backend state does not wreck the shell
-
-Use visual inspection over exhaustive testing for the redesign sessions. Add focused tests only for the data adapter if it starts getting tricky.
+- Run `npm run build` from the frontend package. Check the changed data mappings and date selection, including missing values.
+- Exercise the navigation, date changes, settings and disconnected state in a development instance. Confirm that the visible values belong to the selected date.
+- Verify widget editing on a disposable dashboard and test AI messaging with a local fixture or an authorized endpoint. Report simulated responses and any missing live evidence.
+- Inspect the affected views visually. Repeat the checks affected by a correction, including checks that previously passed.
 
 ## Definition Of Done
 

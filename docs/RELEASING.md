@@ -1,5 +1,7 @@
 # Releasing Cracked Oura
 
+Use the steps for the requested operation. A local build or version check does not authorize a commit, push, tag or publication. Before an authorized release, check the intended source revision, version, destination and staged changes. The example tag triggers a release. Verify the actual published asset before reporting delivery.
+
 This document describes how desktop installers are built and published to [GitHub Releases](https://github.com/dancingmadkefka/Cracked-Oura/releases).
 
 ## What gets shipped
